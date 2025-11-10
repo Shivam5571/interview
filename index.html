@@ -349,6 +349,15 @@
                             <textarea id="jobDescription" rows="6" class="form-textarea w-full" data-lang-key="job_desc_placeholder" placeholder="Paste job description here..."></textarea>
                         </div>
                         <div>
+  <label for="resumeUpload" class="block text-sm font-medium text-gray-300 mb-2">
+    Upload Resume (PDF/DOCX/TXT)
+  </label>
+  <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx,.txt" 
+         class="form-input w-full cursor-pointer">
+  <p id="resumeStatus" class="text-xs text-gray-400 mt-2"></p>
+</div>
+
+                        <div>
                             <label for="difficulty" class="block text-sm font-medium text-gray-300 mb-2" data-lang-key="difficulty_label">Difficulty Level</label>
                             <select id="difficulty" class="form-select w-full">
                                 <option value="Easy" data-lang-key="difficulty_easy">Easy</option>
@@ -508,6 +517,10 @@
         const mobileFeaturesLink = document.getElementById('mobileFeaturesLink');
         const homeLink = document.getElementById('homeLink');
         const featuresLink = document.getElementById('featuresLink');
+        const resumeUpload = document.getElementById('resumeUpload');
+        const resumeStatus = document.getElementById('resumeStatus');
+        let resumeText = "";
+
 
         // --- Media Elements ---
         const micBtn = document.getElementById('micBtn');
